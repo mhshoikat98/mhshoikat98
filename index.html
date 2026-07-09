@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD Moinul Hasan — Cyber Security Professional</title>
+<meta name="description" content="Portfolio of MD Moinul Hasan, Application Security & Cyber Defense professional based in Dhaka, Bangladesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1229;
+    --bg-alt:#171B3E;
+    --panel:#1B1F45;
+    --line:#2B3066;
+    --ink:#EDEFFB;
+    --muted:#9AA0C3;
+    --critical:#FF4D6D;
+    --high:#FF9F45;
+    --medium:#FFD23F;
+    --safe:#2EC4B6;
+    --accent:#7B61FF;
+    --accent2:#35C7FF;
+    --radius:16px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body.boot-lock{ overflow:hidden; height:100vh; }
+  body{
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(123,97,255,0.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(53,199,255,0.10), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{ font-family:'Space Grotesk', sans-serif; letter-spacing:-0.01em; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  section{ padding:120px 24px; position:relative; }
+  .wrap{ max-width:1100px; margin:0 auto; }
+  ::selection{ background:var(--accent); color:#fff; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    background:rgba(15,18,41,0.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono', monospace; font-weight:600; font-size:15px;
+  }
+  .logo-badge{
+    width:34px; height:34px; border-radius:9px;
+    background:linear-gradient(135deg, var(--accent), var(--accent2));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:14px; color:#0B0D22;
+    box-shadow:0 0 0 1px rgba(255,255,255,0.15) inset;
+  }
+  nav ul{ list-style:none; display:flex; gap:34px; }
+  nav a{
+    font-size:14px; color:var(--muted); font-weight:500;
+    position:relative; padding:4px 0; transition:color .25s ease;
+  }
+  nav a:hover, nav a:focus-visible{ color:var(--ink); }
+  nav a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-4px; height:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    transform:scaleX(0); transform-origin:left; transition:transform .3s ease;
+  }
+  nav a:hover::after{ transform:scaleX(1); }
+  .nav-links{ display:flex; align-items:center; gap:34px; }
+  .status-chip{
+    display:flex; align-items:center; gap:7px;
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--safe);
+    border:1px solid rgba(46,196,182,0.35); background:rgba(46,196,182,0.08);
+    padding:6px 12px; border-radius:999px;
+  }
+  .dot{ width:7px; height:7px; border-radius:50%; background:var(--safe); box-shadow:0 0 8px var(--safe); animation:pulse 2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh; display:flex; align-items:center;
+    padding:160px 24px 80px;
+  }
+  .hero-grid{
+    max-width:1150px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--accent2);
+    border:1px solid rgba(53,199,255,0.3); background:rgba(53,199,255,0.08);
+    padding:6px 12px; border-radius:999px; margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.6rem); font-weight:700; line-height:1.05;
+    margin-bottom:18px;
+  }
+  .hero h1 span{
+    background:linear-gradient(90deg,var(--accent2),var(--accent));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .typed-row{
+    display:flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono', monospace; font-size:16px; color:var(--muted);
+    margin-bottom:28px; min-height:24px;
+  }
+  .typed-row .prompt{ color:var(--safe); }
+  .cursor{ display:inline-block; width:8px; height:18px; background:var(--accent2); animation:blink 1s step-end infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .hero p.lead{ color:var(--muted); font-size:16px; max-width:480px; margin-bottom:34px; }
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 22px; border-radius:11px; font-weight:600; font-size:14.5px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#0B0D22;
+    box-shadow:0 10px 30px -10px rgba(123,97,255,0.6);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 34px -8px rgba(123,97,255,0.75); }
+  .btn-ghost{
+    border:1px solid var(--line); color:var(--ink); background:rgba(255,255,255,0.02);
+  }
+  .btn-ghost:hover{ border-color:var(--accent2); color:var(--accent2); transform:translateY(-2px); }
+
+  /* ---------- RADAR ---------- */
+  .radar-wrap{ display:flex; align-items:center; justify-content:center; position:relative; }
+  .radar{
+    position:relative; width:360px; height:360px; border-radius:50%;
+    background:radial-gradient(circle at center, rgba(123,97,255,0.06), transparent 70%);
+  }
+  .ring{ position:absolute; border:1px solid rgba(255,255,255,0.08); border-radius:50%; top:50%; left:50%; transform:translate(-50%,-50%); }
+  .ring1{ width:100%; height:100%; }
+  .ring2{ width:70%; height:70%; }
+  .ring3{ width:40%; height:40%; }
+  .sweep{
+    position:absolute; top:0; left:0; width:100%; height:100%; border-radius:50%;
+    background:conic-gradient(from 0deg, rgba(53,199,255,0.35), transparent 28%);
+    animation:spin 5s linear infinite;
+    mask:radial-gradient(circle, transparent 0%, black 2%);
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .core{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:64px; height:64px; border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; color:#0B0D22;
+    box-shadow:0 0 40px rgba(123,97,255,0.55);
+  }
+  .node{
+    position:absolute; top:50%; left:50%; width:10px; height:10px; border-radius:50%;
+    box-shadow:0 0 10px currentColor;
+  }
+  .node span{
+    position:absolute; top:16px; left:50%; transform:translateX(-50%);
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; white-space:nowrap; color:var(--muted);
+  }
+  .n1{ transform:rotate(0deg) translate(158px) rotate(0deg); background:var(--critical); color:var(--critical); }
+  .n2{ transform:rotate(60deg) translate(158px) rotate(-60deg); background:var(--high); color:var(--high); }
+  .n3{ transform:rotate(120deg) translate(158px) rotate(-120deg); background:var(--medium); color:var(--medium); }
+  .n4{ transform:rotate(180deg) translate(158px) rotate(-180deg); background:var(--safe); color:var(--safe); }
+  .n5{ transform:rotate(240deg) translate(158px) rotate(-240deg); background:var(--accent2); color:var(--accent2); }
+  .n6{ transform:rotate(300deg) translate(158px) rotate(-300deg); background:var(--accent); color:var(--accent); }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-head{ margin-bottom:56px; }
+  .section-tag{
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--accent2);
+    text-transform:uppercase; letter-spacing:0.14em; margin-bottom:12px; display:block;
+  }
+  .section-head h2{ font-size:clamp(1.8rem,3.4vw,2.5rem); font-weight:700; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:start; }
+  .about-grid p{ color:var(--muted); font-size:16.5px; margin-bottom:18px; }
+  .about-grid p strong{ color:var(--ink); }
+  .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .stat-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; transition:transform .25s ease, border-color .25s ease;
+  }
+  .stat-card:hover{ transform:translateY(-4px); border-color:var(--accent); }
+  .stat-card .num{ font-family:'Space Grotesk',sans-serif; font-size:1.9rem; font-weight:700; color:var(--accent2); }
+  .stat-card .label{ font-size:13px; color:var(--muted); margin-top:6px; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .case-file{
+    background:var(--panel); border:1px solid var(--line); border-radius:20px;
+    padding:40px; position:relative; overflow:hidden;
+  }
+  .case-file::before{
+    content:""; position:absolute; top:0; left:0; width:5px; height:100%;
+    background:linear-gradient(180deg,var(--accent),var(--accent2));
+  }
+  .case-head{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:6px; }
+  .case-head h3{ font-size:1.4rem; }
+  .case-meta{ color:var(--muted); font-size:14px; margin-bottom:28px; }
+  .case-meta b{ color:var(--ink); }
+  .duration-chip{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--safe);
+    border:1px solid rgba(46,196,182,0.35); background:rgba(46,196,182,0.08);
+    padding:5px 12px; border-radius:999px; height:fit-content;
+  }
+  .legend{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:26px; }
+  .legend span{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--muted);
+    border:1px solid var(--line); padding:5px 10px; border-radius:999px;
+  }
+  .legend i{ width:8px; height:8px; border-radius:50%; }
+  .log-list{ list-style:none; display:flex; flex-direction:column; gap:14px; }
+  .log-list li{
+    display:grid; grid-template-columns:118px 1fr; gap:16px; align-items:start;
+    font-size:14.5px; color:var(--muted); padding-bottom:14px; border-bottom:1px dashed rgba(255,255,255,0.07);
+  }
+  .log-list li:last-child{ border-bottom:none; padding-bottom:0; }
+  .tag{
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; font-weight:600;
+    padding:4px 9px; border-radius:6px; text-align:center; height:fit-content; white-space:nowrap;
+  }
+  .tag-appsec{ background:rgba(123,97,255,0.15); color:var(--accent); }
+  .tag-forensics{ background:rgba(255,77,109,0.15); color:var(--critical); }
+  .tag-compliance{ background:rgba(255,159,69,0.15); color:var(--high); }
+  .tag-intel{ background:rgba(53,199,255,0.15); color:var(--accent2); }
+  .tag-monitor{ background:rgba(255,210,63,0.15); color:var(--medium); }
+  .tag-people{ background:rgba(46,196,182,0.15); color:var(--safe); }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-bottom:60px; }
+  .skill-card{
+    background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent);
+    border-radius:14px; padding:24px; transition:transform .25s ease;
+  }
+  .skill-card:hover{ transform:translateY(-5px); }
+  .skill-card h4{ font-size:15px; margin-bottom:14px; }
+  .skill-card ul{ list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .skill-card li{ font-size:13.5px; color:var(--muted); display:flex; align-items:center; gap:8px; }
+  .skill-card li::before{ content:""; width:5px; height:5px; border-radius:50%; background:var(--accent2); flex-shrink:0; }
+  .card-c1{ border-left-color:var(--high); }
+  .card-c2{ border-left-color:var(--accent2); }
+  .card-c3{ border-left-color:var(--critical); }
+  .card-c4{ border-left-color:var(--safe); }
+
+  .marquee-wrap{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:20px 0; overflow:hidden; white-space:nowrap; position:relative;
+  }
+  .marquee-wrap::before, .marquee-wrap::after{
+    content:""; position:absolute; top:0; bottom:0; width:80px; z-index:2;
+  }
+  .marquee-wrap::before{ left:0; background:linear-gradient(90deg,var(--bg),transparent); }
+  .marquee-wrap::after{ right:0; background:linear-gradient(270deg,var(--bg),transparent); }
+  .marquee{ display:inline-block; animation:scroll 32s linear infinite; }
+  @keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  .marquee span{
+    font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--muted);
+    margin-right:40px;
+  }
+  .marquee span b{ color:var(--accent2); font-weight:600; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-card{
+    background:linear-gradient(135deg, rgba(123,97,255,0.12), rgba(53,199,255,0.06));
+    border:1px solid var(--line); border-radius:24px; padding:56px;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+  }
+  .contact-card h2{ font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:14px; }
+  .contact-card p{ color:var(--muted); max-width:420px; }
+  .contact-links{ display:flex; flex-direction:column; gap:14px; }
+  .contact-link{
+    display:flex; align-items:center; gap:14px;
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:16px 18px; transition:border-color .2s ease, transform .2s ease;
+  }
+  .contact-link:hover{ border-color:var(--accent2); transform:translateX(4px); }
+  .contact-link .ic{
+    width:38px; height:38px; border-radius:10px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(53,199,255,0.12); color:var(--accent2); font-family:'JetBrains Mono',monospace; font-size:16px;
+  }
+  .contact-link .t{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+  .contact-link .v{ font-size:14.5px; font-weight:500; }
+
+  footer{
+    text-align:center; padding:36px 24px; color:var(--muted); font-size:13px;
+    font-family:'JetBrains Mono', monospace; border-top:1px solid var(--line);
+  }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- BOOT SCREEN ---------- */
+  #boot{
+    position:fixed; inset:0; z-index:999;
+    background:#05060F;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition:opacity .6s ease, visibility .6s ease;
+  }
+  #boot.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+  .boot-inner{ width:min(520px,86vw); font-family:'JetBrains Mono', monospace; }
+  .boot-top{ display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:18px; letter-spacing:.08em; }
+  .boot-top .live{ color:var(--safe); }
+  .boot-lines{ min-height:132px; margin-bottom:18px; }
+  .boot-line{
+    font-size:13px; color:var(--muted); display:flex; gap:10px; margin-bottom:9px;
+    opacity:0; transform:translateX(-6px); transition:opacity .35s ease, transform .35s ease;
+  }
+  .boot-line.show{ opacity:1; transform:translateX(0); }
+  .boot-line .ok{ color:var(--safe); }
+  .boot-bar-row{ display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+  .boot-bar{ flex:1; height:6px; border-radius:999px; background:var(--panel); overflow:hidden; border:1px solid var(--line); }
+  .boot-bar-fill{ height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .15s linear; }
+  .boot-pct{ font-size:12px; color:var(--accent2); width:42px; text-align:right; }
+  .boot-status{ font-size:13px; letter-spacing:.1em; color:var(--muted); text-align:center; }
+  .boot-status.granted{ color:var(--safe); font-weight:600; }
+  .boot-skip{ text-align:center; font-size:10.5px; color:var(--muted); opacity:.55; margin-top:22px; letter-spacing:.1em; }
+
+  @media (max-width:900px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .radar-wrap{ order:-1; }
+    .about-grid{ grid-template-columns:1fr; }
+    .skills-grid{ grid-template-columns:1fr 1fr; }
+    .contact-card{ grid-template-columns:1fr; padding:36px 24px; }
+    nav ul{ display:none; }
+  }
+  @media (max-width:520px){
+    .skills-grid{ grid-template-columns:1fr; }
+    .log-list li{ grid-template-columns:1fr; }
+    section{ padding:90px 18px; }
+    .radar{ width:280px; height:280px; }
+    .n1,.n2,.n3,.n4,.n5,.n6{ display:none; }
+  }
+</style>
+</head>
+<body class="boot-lock">
+
+<div id="boot">
+  <div class="boot-inner">
+    <div class="boot-top">
+      <span>MH // SECURE SESSION</span>
+      <span class="live">● INITIALIZING</span>
+    </div>
+    <div class="boot-lines" id="bootLines"></div>
+    <div class="boot-bar-row">
+      <div class="boot-bar"><div class="boot-bar-fill" id="bootFill"></div></div>
+      <div class="boot-pct" id="bootPct">0%</div>
+    </div>
+    <div class="boot-status" id="bootStatus">AUTHENTICATING…</div>
+    <div class="boot-skip">CLICK OR PRESS ANY KEY TO SKIP</div>
+  </div>
+</div>
+
+<header>
+  <div class="logo">
+    <div class="logo-badge">MH</div>
+    Moinul Hasan
+  </div>
+  <div class="nav-links">
+    <nav><ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <div class="status-chip"><span class="dot"></span>AVAILABLE FOR OPPORTUNITIES</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">● DHAKA, BANGLADESH</span>
+      <h1>Securing applications,<br><span>one threat at a time.</span></h1>
+      <div class="typed-row"><span class="prompt">$</span> <span id="typed"></span><span class="cursor"></span></div>
+      <p class="lead">Cyber Security professional with 4+ years defending web, mobile and API surfaces — from vulnerability assessment to digital forensics — for a leading commercial bank.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:moinul419@gmail.com">Email Me →</a>
+        <a class="btn btn-ghost" href="#experience">View Experience</a>
+      </div>
+    </div>
+    <div class="radar-wrap">
+      <div class="radar">
+        <div class="ring ring1"></div>
+        <div class="ring ring2"></div>
+        <div class="ring ring3"></div>
+        <div class="sweep"></div>
+        <div class="node n1"><span>Forensics</span></div>
+        <div class="node n2"><span>Compliance</span></div>
+        <div class="node n3"><span>Monitoring</span></div>
+        <div class="node n4"><span>Red Team</span></div>
+        <div class="node n5"><span>OSINT</span></div>
+        <div class="node n6"><span>AppSec</span></div>
+        <div class="core">MH</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">// 01 About</span>
+      <h2>Application security is the front line.</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div>
+        <p>I'm <strong>MD Moinul Hasan</strong>, an Assistant Officer in the Information Security & Governance Division at <strong>Mercantile Bank PLC</strong>, Dhaka. My work centers on keeping web, Android, iOS and API surfaces resilient — running vulnerability assessments, validating remediation, and tracing incidents from first alert to root cause.</p>
+        <p>Day to day that means static and dynamic app testing, malware analysis and digital forensics, OSINT investigations into suspicious mail and infrastructure, and sitting on the compliance team for Bangladesh Bank, internal and external audits. I also help run the bank's phishing simulations and security awareness program, and compete on the red team side in CTF contests.</p>
+        <p>Certified in <strong>ISO 27001:2022, SWIFT-CSP and PCI-DSS</strong>, with hands-on experience across SIEM, EDR/XDR, IDS/IPS, PAM and MFA stacks.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="num">4+</div><div class="label">Years in Application & Infra Security</div></div>
+        <div class="stat-card"><div class="num">3</div><div class="label">Governance Certifications — ISO 27001, SWIFT-CSP, PCI-DSS</div></div>
+        <div class="stat-card"><div class="num">5</div><div class="label">National / Financial Cyber Drills (BGD e-GOV CIRT, 2022–2025)</div></div>
+        <div class="stat-card"><div class="num">9+</div><div class="label">Specialized security & forensics trainings completed</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">// 02 Experience</span>
+      <h2>Case file: current posting</h2>
+    </div>
+    <div class="case-file reveal">
+      <div class="case-head">
+        <div>
+          <h3>Assistant Officer — Information Security & Governance Division</h3>
+          <div class="case-meta"><b>Mercantile Bank PLC</b> · Dhaka, Bangladesh</div>
+        </div>
+        <div class="duration-chip">NOV 2021 — PRESENT</div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--accent)"></i>AppSec</span>
+        <span><i style="background:var(--critical)"></i>Forensics</span>
+        <span><i style="background:var(--high)"></i>Compliance</span>
+        <span><i style="background:var(--accent2)"></i>Threat Intel</span>
+        <span><i style="background:var(--medium)"></i>Monitoring</span>
+        <span><i style="background:var(--safe)"></i>People Risk</span>
+      </div>
+      <ul class="log-list">
+        <li><span class="tag tag-appsec">APPSEC</span><span>Identify and resolve security issues via vulnerability assessment of web & mobile applications, network infrastructure and databases.</span></li>
+        <li><span class="tag tag-appsec">APPSEC</span><span>Static and dynamic security analysis of Android and iOS applications.</span></li>
+        <li><span class="tag tag-appsec">APPSEC</span><span>Comprehensive API security testing to identify vulnerabilities and validate control effectiveness.</span></li>
+        <li><span class="tag tag-forensics">FORENSICS</span><span>Security investigation and malware analysis, digital forensics, and threat hunting.</span></li>
+        <li><span class="tag tag-compliance">COMPLIANCE</span><span>Core member of the Compliance Team for Bangladesh Bank, internal and external audits and inspections.</span></li>
+        <li><span class="tag tag-compliance">COMPLIANCE</span><span>Review process, policy and procedure alignment with regulatory guidelines and international standards.</span></li>
+        <li><span class="tag tag-intel">INTEL</span><span>Use OSINT to investigate malicious mail, domains, IPs and software, recommending remediation action.</span></li>
+        <li><span class="tag tag-compliance">COMPLIANCE</span><span>Manage compliance requirements across regulatory, internal and external stakeholders.</span></li>
+        <li><span class="tag tag-monitor">MONITOR</span><span>Monitor, analyze and report threats surfaced by firewalls, WAF and EDR platforms.</span></li>
+        <li><span class="tag tag-monitor">MONITOR</span><span>Requirement analysis and evaluation of new security tools and technologies.</span></li>
+        <li><span class="tag tag-people">PEOPLE</span><span>People risk management — awareness campaigns, phishing simulations and employee risk grading.</span></li>
+        <li><span class="tag tag-forensics">RED TEAM</span><span>Active red team member and CTF contest participant.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">// 03 Skills</span>
+      <h2>Special qualifications</h2>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card card-c1">
+        <h4 style="color:var(--high)">Compliance & Standards</h4>
+        <ul>
+          <li>ISO-27001:2022</li>
+          <li>SWIFT-CSP</li>
+          <li>PCI-DSS</li>
+          <li>Audit & Compliance</li>
+        </ul>
+      </div>
+      <div class="skill-card card-c2">
+        <h4 style="color:var(--accent2)">Security Domains</h4>
+        <ul>
+          <li>Application Security</li>
+          <li>Network Security</li>
+          <li>Database Security</li>
+        </ul>
+      </div>
+      <div class="skill-card card-c3">
+        <h4 style="color:var(--critical)">Investigation</h4>
+        <ul>
+          <li>Malware Analysis & Investigation</li>
+          <li>Digital Forensics</li>
+          <li>OSINT</li>
+        </ul>
+      </div>
+      <div class="skill-card card-c4">
+        <h4 style="color:var(--safe)">Identity & Access</h4>
+        <ul>
+          <li>PAM Administration</li>
+          <li>MFA / RSA SecurID</li>
+        </ul>
+      </div>
+    </div>
+    <div class="marquee-wrap reveal">
+      <div class="marquee mono">
+        <span><b>CTIA</b> — Certified Threat Intelligence Analyst, 2023</span>
+        <span><b>OSINT</b> — CyberFox Train, 2023</span>
+        <span><b>ISO 27001</b> — Lead Implementer, IOTA Consultancy, 2022</span>
+        <span><b>BCS-CCSP</b> — Bangladesh Computer Society, 2023</span>
+        <span><b>RSA SecurID</b> — Administrative Training, NHQ Distribution, 2023</span>
+        <span><b>Kaspersky EDR/XDR</b> — Smart Technology, 2022</span>
+        <span><b>Malware & Ransomware Investigation</b> — CyberFox Train, 2023</span>
+        <span><b>BIBM</b> — ICT Governance & Payment Systems, 2025</span>
+        <span><b>BIBM</b> — Cyber Security & Fraud Prevention, 2026</span>
+        <!-- duplicate for seamless loop -->
+        <span><b>CTIA</b> — Certified Threat Intelligence Analyst, 2023</span>
+        <span><b>OSINT</b> — CyberFox Train, 2023</span>
+        <span><b>ISO 27001</b> — Lead Implementer, IOTA Consultancy, 2022</span>
+        <span><b>BCS-CCSP</b> — Bangladesh Computer Society, 2023</span>
+        <span><b>RSA SecurID</b> — Administrative Training, NHQ Distribution, 2023</span>
+        <span><b>Kaspersky EDR/XDR</b> — Smart Technology, 2022</span>
+        <span><b>Malware & Ransomware Investigation</b> — CyberFox Train, 2023</span>
+        <span><b>BIBM</b> — ICT Governance & Payment Systems, 2025</span>
+        <span><b>BIBM</b> — Cyber Security & Fraud Prevention, 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div>
+        <span class="section-tag">// 04 Contact</span>
+        <h2>Open a secure channel.</h2>
+        <p>Available for application security, GRC and threat-hunting roles and collaborations. Reach out by email or phone — usually respond within a day.</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:moinul419@gmail.com">
+          <div class="ic">@</div>
+          <div><div class="t">Email</div><div class="v">moinul419@gmail.com</div></div>
+        </a>
+        <a class="contact-link" href="tel:+8801854858522">
+          <div class="ic">☎</div>
+          <div><div class="t">Phone</div><div class="v">+880 1854-858522</div></div>
+        </a>
+        <a class="contact-link" href="#" onclick="return false;">
+          <div class="ic">◎</div>
+          <div><div class="t">Location</div><div class="v">Dhaka, Bangladesh</div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="mono">MD MOINUL HASAN · CYBER SECURITY PROFESSIONAL · © 2026</div>
+</footer>
+
+<script>
+  // ---------- Boot sequence ----------
+  (function(){
+    const boot = document.getElementById('boot');
+    const linesEl = document.getElementById('bootLines');
+    const fill = document.getElementById('bootFill');
+    const pct = document.getElementById('bootPct');
+    const status = document.getElementById('bootStatus');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const steps = [
+      "Establishing secure session…",
+      "Loading identity profile…",
+      "Mounting experience log…",
+      "Verifying credentials…",
+      "Scanning skill index…"
+    ];
+
+    function finish(){
+      status.textContent = "ACCESS GRANTED";
+      status.classList.add('granted');
+      setTimeout(dismiss, 500);
+    }
+
+    function dismiss(){
+      boot.classList.add('hide');
+      document.body.classList.remove('boot-lock');
+    }
+
+    if(reducedMotion){
+      dismiss();
+      return;
+    }
+
+    let i = 0;
+    function addLine(){
+      if(i >= steps.length){ finish(); return; }
+      const row = document.createElement('div');
+      row.className = 'boot-line';
+      row.innerHTML = '<span class="ok">✓</span><span>' + steps[i] + '</span>';
+      linesEl.appendChild(row);
+      requestAnimationFrame(()=> row.classList.add('show'));
+      i++;
+      setTimeout(addLine, 420);
+    }
+    addLine();
+
+    let p = 0;
+    const barTimer = setInterval(()=>{
+      p += Math.random()*9 + 4;
+      if(p >= 100){ p = 100; clearInterval(barTimer); }
+      fill.style.width = p + '%';
+      pct.textContent = Math.floor(p) + '%';
+    }, 160);
+
+    function skip(){
+      clearInterval(barTimer);
+      fill.style.width = '100%';
+      pct.textContent = '100%';
+      finish();
+    }
+    boot.addEventListener('click', skip, { once:true });
+    window.addEventListener('keydown', skip, { once:true });
+  })();
+
+  // Typewriter rotation
+  const words = ["scanning for vulnerabilities...", "analyzing malware samples...", "validating API controls...", "tracing threat actors...", "auditing compliance controls..."];
+  const el = document.getElementById('typed');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let wi = 0, ci = 0, deleting = false;
+
+  function tick(){
+    const word = words[wi];
+    if(!deleting){
+      ci++;
+      el.textContent = word.slice(0, ci);
+      if(ci === word.length){ deleting = true; setTimeout(tick, 1400); return; }
+    } else {
+      ci--;
+      el.textContent = word.slice(0, ci);
+      if(ci === 0){ deleting = false; wi = (wi+1) % words.length; }
+    }
+    setTimeout(tick, deleting ? 35 : 55);
+  }
+  if(reduced){ el.textContent = words[0]; } else { tick(); }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
